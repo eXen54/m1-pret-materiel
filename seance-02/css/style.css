@@ -1,0 +1,21 @@
+body {
+    font-family: Arial, sans-serif;
+    margin-top: 25px;
+}
+
+h1 {
+    font-size: 26px;
+    margin-bottom: 15px;
+}
+
+nav {
+    margin: 15px 0 25px;
+}
+
+h2 {
+    margin-bottom: 15px;
+}
+
+table {
+    margin-top: 15px;
+}
