@@ -5,10 +5,10 @@
 | **Numéro ETU** | ETU003231 |
 | **Nom et prénom** | TSARATSIRY Nekena Juliano Gabri |
 | **Date** | 22-12-2026 |
-| **Durée réelle** | |
+| **Durée réelle** | 2h |
 | **Dépôt public** | <https://github.com/eXen54/m1-pret-materiel.git> |
 | **Chemin de ce journal** | `journal/seance-02/journal-seance-02.md` |
-| **Dernier commit** | |
+| **Dernier commit** | 20:21 "commit fin" |
 | **Système et version de PHP** | Ubuntu 26.04, PHP 8.5.4 |
 
 ---
@@ -147,10 +147,10 @@ Message d'erreur PHP ou SQL copié exactement, avec le fichier et la ligne indiq
 
 ## 7. Défi de niveau 3 (si réalisé)
 
-- **Défi choisi** (A, B, C ou D) :
-- **Démarche suivie** :
+- **Défi choisi** (A, B, C ou D) : D
+- **Démarche suivie** : J'ai modifié index.php pour ajouter un petit dashboard ensuite j'ai utilisé une requête SQL avec GROUP BY pour regrouper les equipement selon leur status et COUNT(*) pour compter le nombre d'equipements dans chaque groupe. Ensuite, j'ai récupéré les résultats avec fetchAll() et utilisé une boucle foreach pour afficher chaque résultat
 - **Résultat** (captures dans `journal/seance-02/captures/`) :
-- **Limites constatées** :
+- **Limites constatées** : Les états qui ne possèdent aucun équipement ne sont pas affichés dans le tableau de bord pour l'instant
 
 ---
 
@@ -158,59 +158,59 @@ Message d'erreur PHP ou SQL copié exactement, avec le fichier et la ligne indiq
 
 **1. Différence entre GET et POST, avec un usage de chacun dans l'application**
 
->
+>GET permet de récupérer des informations,  il sert par exemple à afficher le détail d'un équipement avec detail.php?id=1. POST permet d'envoyer des données au serveur, pas dans l'url mais en payload, notamment celles du formulaire de création d'un prêt
 
 **2. Pourquoi une requête préparée plutôt qu'une concaténation ?**
 
->
+> Une requête préparée sépare les instructions SQL des données envoyées par l'utilisateur
 
 **3. Rôle de `htmlspecialchars`, et faille évitée**
 
->
+>htmlspecialchars transforme certains caractères spéciaux en entités HTML avant leur affichage. Cela empêche le navigateur d'interpréter du code html ou js et donc ne pas se faire pirater
 
 **4. Pourquoi rediriger après un POST réussi ?**
 
->
+> Pour éviter que le formulaire soit envoyé une deuxième fois lorsque l'utilisateur actualise la page, c'est une norme
 
 **5. Différence entre `include` et `require`**
 
->
+> si un fichier appelé avec include est introuvable, PHP affiche un avertissement et continue l'exécution amlors qu'avec require, PHP arrete l'execution en cas d'erreur de sa part
 
 **6. Deux défauts de l'organisation actuelle du code (une page, un fichier)**
 
->
+> 1-Le code HTML, PHP et SQL est mélangé dans les mêmes fichiers, ce qui rend la maintenance et la lecture plus difficiles.2)Certaines parties du code, comme la navigation ou le footer, peuvent être répétées dans plusieurs pages au lieu d'être regroupées dans des fichiers communs. php sert donc a faire des templates, libres
 
 ---
 
 ## 9. Bilan
 
-- **Une notion maintenant claire** :
-- **Une notion encore floue** :
-- **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) :
-- **Part du travail assistée par l'IA** (estimation en %) :
+- **Une notion maintenant claire** : comment initialiser une connexion et l'utilsier les requetes dans les pages
+- **Une notion encore floue** : requetes et controlles de données
+- **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) : htmlspecialchars((string) $valeur, ENT_QUOTES, 'UTF-8') dans liste.php
+- **Part du travail assistée par l'IA** (estimation en %) : 20%
 - **Trois répétitions ou défauts repérés dans mon code actuel** (pour la séance 3) :
-  1.
-  2.
-  3.
-- **Question à poser en début de séance 3** :
+  1. La navigation est répétée dans plusieurs pages mais ce n'as pas ete requis dans le cahier de harges
+  2. Le code PHP, HTML et SQL est parfois me  lange dans les meme fichier.
+  3. htmlspecialchars se repete beacoup
+- **Question à poser en début de séance 3** : comment faire un mini framework avec notre setup php
 
 ### Niveau perçu après la séance
 
 | Compétence | 1 | 2 | 3 | 4 |
 | --- | --- | --- | --- | --- |
-| Écrire du SQL (CREATE, INSERT, SELECT) | ☐ | ☐ | ☐ | ☐ |
-| Connexion et requêtes avec PDO | ☐ | ☐ | ☐ | ☐ |
-| Requêtes préparées | ☐ | ☐ | ☐ | ☐ |
-| Traitement d'un formulaire POST | ☐ | ☐ | ☐ | ☐ |
-| Échappement et failles XSS | ☐ | ☐ | ☐ | ☐ |
+| Écrire du SQL (CREATE, INSERT, SELECT) | ☐ | ☐ | ☐ | x |
+| Connexion et requêtes avec PDO | ☐ | ☐ | ☐ | x |
+| Requêtes préparées | ☐ | ☐ | x | ☐ |
+| Traitement d'un formulaire POST | ☐ | ☐ | x | ☐ |
+| Échappement et failles XSS | ☐ | ☐ | ☐ | x |
 
 ---
 
 ## 10. Liste de contrôle avant rendu
 
-- [ ] `php init.php` recrée la base sans erreur
-- [ ] Numéro ETU renseigné en tête de journal
-- [ ] Journal placé dans `journal/seance-02/` du dépôt public
-- [ ] Captures dans `journal/seance-02/captures/`
-- [ ] Sources placées dans `seance-02/`, fichier `.sqlite` non versionné, commits poussés
-- [ ] Tag `seance-02` créé et poussé
+- [x] `php init.php` recrée la base sans erreur
+- [x] Numéro ETU renseigné en tête de journal
+- [x] Journal placé dans `journal/seance-02/` du dépôt public
+- [x] Captures dans `journal/seance-02/captures/`
+- [x] Sources placées dans `seance-02/`, fichier `.sqlite` non versionné, commits poussés
+- [x] Tag `seance-02` créé et poussé
