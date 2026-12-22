@@ -1,13 +1,12 @@
 <?php
 
-require_once 'inc/db.php';
+function connecter() {
+    echo "on est la 1";
+    $pdo = new PDO('sqlite:' . __DIR__ . '/../data/pret.sqlite');
 
-$sql = file_get_contents('schema.sql');
+    $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+    $pdo->setAttribute(PDO::ATTR_DEFAULT_FETCH_MODE, PDO::FETCH_ASSOC);
 
-try {
-    echo "test";
-    $pdo->exec($sql);
-    echo "ao ve";
-} catch (PDOException $e) {
-    echo $e->getMessage();
+    echo "ao ";
+    return $pdo;
 }
