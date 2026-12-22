@@ -12,9 +12,9 @@
         <h1>Gestion pret</h1>
 
         <nav>
-            <a href="index.html">Accueil</a> |
-            <a href="liste.html">liste</a> |
-            <a href="formulaire.html">Créer</a>
+            <a href="index.php">Accueil</a> |
+            <a href="liste.php">liste</a> |
+            <a href="formulaire.php">Créer</a>
         </nav>
 
     </div>

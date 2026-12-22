@@ -11,10 +11,10 @@
 <body>
     <nav class="navbar">
         <div class="container">
-            <a class="navbar-brand" href="liste.html">Gestion Prêts</a>
+            <a class="navbar-brand" href="liste.php">Gestion Prêts</a>
             <ul class="navbar-nav">
-                <li class="nav-item"><a class="nav-link active" href="liste.html">equipements /</a></li>
-                <li class="nav-item"><a class="nav-link" href="formulaire.html">nouveau</a></li>
+                <li class="nav-item"><a class="nav-link active" href="liste.php">equipements /</a></li>
+                <li class="nav-item"><a class="nav-link" href="formulaire.php">nouveau</a></li>
             </ul>
         </div>
     </nav>
@@ -22,7 +22,7 @@
     <main class="container my-4">
         <div class="d-flex justify-content-between align-items-center mb-3">
             <h1 class="h3 mb-0">equipement</h1>
-            <a href="formulaire.html" class="btn btn-primary">(+) Nouveau prêt</a>
+            <a href="formulaire.php" class="btn btn-primary">(+) Nouveau prêt</a>
         </div>
 
         <div class="table-responsive">
@@ -41,7 +41,7 @@
                         <td>Vidéo-projecteurs Epson ABCD-X51</td>
                         <td><span class="badge bg-success">Disponible</span></td>
                         <td class="text-end">
-                            <a href="detail.html" class="btn btn-sm btn-outline-primary">Voir</a>
+                            <a href="detail.php" class="btn btn-sm btn-outline-primary">Voir</a>
                         </td>
                     </tr>
                     <tr>
@@ -49,7 +49,7 @@
                         <td>Ordinateur portable ASus</td>
                         <td><span class="badge bg-warning ">En pret</span></td>
                         <td class="text-end">
-                            <a href="detail.html" class="btn btn-sm btn-outline-primary">Voir</a>
+                            <a href="detail.php" class="btn btn-sm btn-outline-primary">Voir</a>
                         </td>
                     </tr>
                     <tr>
@@ -57,7 +57,7 @@
                         <td>Appareil photo Canon EOS 2000D</td>
                         <td><span class="badge bg-success">Disponible</span></td>
                         <td class="text-end">
-                            <a href="detail.html" class="btn btn-sm btn-outline-primary">Voir</a>
+                            <a href="detail.php" class="btn btn-sm btn-outline-primary">Voir</a>
                         </td>
                     </tr>
                     <tr>
@@ -65,7 +65,7 @@
                         <td>Trépied Compact</td>
                         <td><span class="badge bg-success">Disponible</span></td>
                         <td class="text-end">
-                            <a href="detail.html" class="btn btn-sm btn-outline-primary">Voir</a>
+                            <a href="detail.php" class="btn btn-sm btn-outline-primary">Voir</a>
                         </td>
                     </tr>
                     <tr>
@@ -73,7 +73,7 @@
                         <td>JBL Max</td>
                         <td><span class="badge bg-danger">Tsaiko</span></td>
                         <td class="text-end">
-                            <a href="detail.html" class="btn btn-sm btn-outline-primary">Voir</a>
+                            <a href="detail.php" class="btn btn-sm btn-outline-primary">Voir</a>
                         </td>
                     </tr>
                     <tr>
@@ -81,7 +81,7 @@
                         <td>Tablette iPad 18 Pro Max </td>
                         <td><span class="badge bg-success">Disponible</span></td>
                         <td class="text-end">
-                            <a href="detail.html" class="btn btn-sm btn-outline-primary">Voir</a>
+                            <a href="detail.php" class="btn btn-sm btn-outline-primary">Voir</a>
                         </td>
                     </tr>
                 </tbody>

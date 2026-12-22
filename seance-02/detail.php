@@ -11,13 +11,13 @@
     <div class="container">
 
         <<nav>
-            <a href="index.html">Accueil</a> |
-            <a href="liste.html">liste</a> |
-            <a href="formulaire.html">Créer</a>
+            <a href="index.php">Accueil</a> |
+            <a href="liste.php">liste</a> |
+            <a href="formulaire.php">Créer</a>
             </nav>
 
             <h2>Détail de l'équipement</h2>
-            <p><a href="liste.html">Retour à la liste</a></p>
+            <p><a href="liste.php">Retour à la liste</a></p>
 
             <h3>Informations</h3>
             <p><strong>Référence :</strong> EQ-001</p>
