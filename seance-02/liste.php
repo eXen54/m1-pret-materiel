@@ -1,4 +1,14 @@
+<?php require_once 'inc/db.php';
+echo "mety amzay ve";
+  $pdo = connecter();
+  $requete = $pdo->query('SELECT * FROM equipements ORDER BY reference');
+ $equipements = $requete->fetchAll();
+  function e($valeur) {     
+    return htmlspecialchars((string) $valeur, ENT_QUOTES, 'UTF-8');
+ } ?>
+
 <!DOCTYPE html>
+
 <html lang="fr">
 
 <head>
@@ -6,7 +16,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
-    </ head>
+</head>
 
 <body>
     <nav class="navbar">
@@ -19,79 +29,57 @@
         </div>
     </nav>
 
-    <main class="container my-4">
-        <div class="d-flex justify-content-between align-items-center mb-3">
-            <h1 class="h3 mb-0">equipement</h1>
-            <a href="formulaire.php" class="btn btn-primary">(+) Nouveau prêt</a>
-        </div>
+<main class="container my-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h1 class="h3 mb-0">equipement</h1>
+        <a href="formulaire.php" class="btn btn-primary">(+) Nouveau prêt</a>
+    </div>
 
-        <div class="table-responsive">
-            <table class="table table-hover align-middle">
-                <thead class="table-light">
-                    <tr>
-                        <th>Références</th>
-                        <th>Désignation</th>
-                        <th>Etat</th>
-                        <th class="text-end">Action</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td><code>EQ-001</code></td>
-                        <td>Vidéo-projecteurs Epson ABCD-X51</td>
-                        <td><span class="badge bg-success">Disponible</span></td>
-                        <td class="text-end">
-                            <a href="detail.php" class="btn btn-sm btn-outline-primary">Voir</a>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td><code>EQ-002</code></td>
-                        <td>Ordinateur portable ASus</td>
-                        <td><span class="badge bg-warning ">En pret</span></td>
-                        <td class="text-end">
-                            <a href="detail.php" class="btn btn-sm btn-outline-primary">Voir</a>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td><code>EQ-004</code></td>
-                        <td>Appareil photo Canon EOS 2000D</td>
-                        <td><span class="badge bg-success">Disponible</span></td>
-                        <td class="text-end">
-                            <a href="detail.php" class="btn btn-sm btn-outline-primary">Voir</a>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td><code>EQ-004</code></td>
-                        <td>Trépied Compact</td>
-                        <td><span class="badge bg-success">Disponible</span></td>
-                        <td class="text-end">
-                            <a href="detail.php" class="btn btn-sm btn-outline-primary">Voir</a>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td><code>EQ-005</code></td>
-                        <td>JBL Max</td>
-                        <td><span class="badge bg-danger">Tsaiko</span></td>
-                        <td class="text-end">
-                            <a href="detail.php" class="btn btn-sm btn-outline-primary">Voir</a>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td><code>EQ-006</code></td>
-                        <td>Tablette iPad 18 Pro Max </td>
-                        <td><span class="badge bg-success">Disponible</span></td>
-                        <td class="text-end">
-                            <a href="detail.php" class="btn btn-sm btn-outline-primary">Voir</a>
-                        </td>
-                    </tr>
-                </tbody>
-            </table>
-        </div>
-    </main>
+    <div class="table-responsive">
+        <table class="table table-hover align-middle">
+            <thead class="table-light">
+                <tr>
+                    <th>Références</th>
+                    <th>Désignation</th>
+                    <th>Etat</th>
+                    <th class="text-end">Action</th>
+                </tr>
+            </thead>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+            <tbody>
+                <?php foreach ($equipements as $eq): ?>
+                    <tr>
+                        <td><code><?= e($eq['reference']) ?></code></td>
+                        <td><?= e($eq['designation']) ?></td>
+                        <td>
+                            <?php if ($eq['etat'] === 'Disponible'): ?>
+                                <span class="badge bg-success">Disponible</span>
+                            <?php elseif ($eq['etat'] === 'Prêté'): ?>
+                                <span class="badge bg-warning">En prêt</span>
+                            <?php else: ?>
+                                <span class="badge bg-danger"><?= e($eq['etat']) ?></span>
+                            <?php endif; ?>
+                        </td>
+                        <td class="text-end">
+                            <a href="detail.php?id=<?= (int) $eq['id'] ?>" class="btn btn-sm btn-outline-primary">Voir</a>
+                        </td>
+                    </tr>
+                <?php endforeach; ?>
+
+                <?php if (count($equipements) === 0): ?>
+                    <tr>
+                        <td colspan="4" class="text-center">Aucun équipement trouvé.</td>
+                    </tr>
+                <?php endif; ?>
+            </tbody>
+        </table>
+    </div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
 </body>
-<footer>
-    <p>© 2026 ITUniversity</p>
-</footer>
-</ html>
+
+<footer>     <p>© 2026 ITUniversity</p> </footer>
+
+</html>
