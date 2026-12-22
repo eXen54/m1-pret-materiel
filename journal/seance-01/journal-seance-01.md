@@ -1,12 +1,12 @@
 # Journal de la séance 1 : HTML, CSS et Bootstrap
 
 | | |
-|---|---|
-| **Numéro ETU** | |
-| **Nom et prénom** | |
-| **Date** | |
-| **Durée réelle** | |
-| **Dépôt public** | |
+| --- | --- |
+| **Numéro ETU** | ETU003231 |
+| **Nom et prénom** | TSARATSIRY Nekena Juliano Gabri |
+| **Date** | 22-12-2026 |
+| **Durée réelle** | 1h |
+| **Dépôt public** | <https://github.com/eXen54/m1-pret-materiel.git> |
 | **Chemin de ce journal** | `journal/seance-01/journal-seance-01.md` |
 | **Dernier commit** | |
 
@@ -17,12 +17,12 @@
 Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (je pourrais l'enseigner).
 
 | Compétence | 1 | 2 | 3 | 4 |
-|---|---|---|---|---|
-| Structure d'une page HTML | ☐ | ☐ | ☐ | ☐ |
-| Formulaire HTML | ☐ | ☐ | ☐ | ☐ |
-| CSS (sélecteurs, boîte, priorité) | ☐ | ☐ | ☐ | ☐ |
-| Grille Bootstrap | ☐ | ☐ | ☐ | ☐ |
-| Tests responsive | ☐ | ☐ | ☐ | ☐ |
+| --- | --- | --- | --- | --- |
+| Structure d'une page HTML | ☐ | ☐ | ☐ | x |
+| Formulaire HTML | ☐ | ☐ | x | ☐ |
+| CSS (sélecteurs, boîte, priorité) | ☐ | ☐ | x | ☐ |
+| Grille Bootstrap | ☐ | x | ☐ | ☐ |
+| Tests responsive | x | ☐ | ☐ | ☐ |
 
 ---
 
@@ -31,11 +31,11 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 Une ligne par étape, remplie pendant le travail.
 
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
-|---|---|---|---|---|
-| | 1 | | | |
-| | 2 | | | |
-| | 3 | | | |
-| | 4 | | | |
+| --- | --- | --- | --- | --- |
+| 17:40 | 1 | index.html :  nanao lien fostsiny | facile | juste les liens |
+| 17:45 | 2 | liste.html: une liste avec l'utilsiation de bootstrap | dure car bootstrap et css c'est pas mon fort | revoir des docs, pas besoin d'ia |
+| 18:02 | 3 | detail.html: jsute donné fictive , utilisation d'imbrication | facile | implémentation simple |
+| 18:06 | 4 | jornal.md et css je fais deja le css en paralele | moyen | faire le css et le journal |
 | | 5 | | | |
 | | 6 | | | |
 
@@ -43,15 +43,15 @@ Une ligne par étape, remplie pendant le travail.
 
 **Partie 1 : à quoi sert `meta viewport` ? Pourquoi séparer `thead` et `tbody` ?**
 
-> Réponse :
+> Réponse : meta viewport: dit au téléphone d'utiliser sa vraie largeur. thead continet le titre des colonnes. tbody conteint les données
 
 **Partie 2 : quelle différence entre `id` et `name` ? Laquelle servira à PHP ?**
 
-> Réponse :
+> Réponse : id c'est l'indetifiant d'un elelemant, name est utiliser dans les formulaires elle est la clé que php recoit
 
 **Partie 4 : à quelle largeur la navigation se replie-t-elle ? Quelle classe commande ce seuil ?**
 
-> Réponse :
+> Réponse : Ca dépend, ca va de 576 a  1400 px.la classe "navbar-expand-{breakpoint}"
 
 ---
 
@@ -87,7 +87,7 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 | Symptôme ou message | Cause trouvée | Correction | Comment l'éviter |
 |---|---|---|---|
-| | | | |
+| Css cdn de bootstrap non répondant| mauvais lien | bon lien | bon lein, mais c'est commode de toute facon|
 
 ---
 
@@ -101,7 +101,7 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 Pour le défi C (Tailwind), complétez la comparaison :
 
 | Critère | Bootstrap | Tailwind |
-|---|---|---|
+| --- | --- | --- |
 | Nombre de classes sur la page liste | | |
 | Lisibilité du HTML | | |
 | Rapidité pour obtenir un premier résultat | | |
@@ -113,27 +113,27 @@ Pour le défi C (Tailwind), complétez la comparaison :
 
 **1. Quatre balises sémantiques de structure et leur rôle**
 
-> 
+>
 
 **2. Pourquoi associer `label` et champ avec `for` et `id` ?**
 
-> 
+>
 
 **3. Effet de `col-md-6` à 500 px, puis à 900 px**
 
-> 
+>
 
 **4. Différence entre `container` et `container-fluid`**
 
-> 
+>
 
 **5. Priorité entre `style.css` et Bootstrap pour une même propriété**
 
-> 
+>
 
 **6. Intérêt et coût d'un framework CSS**
 
-> 
+>
 
 ---
 
@@ -148,20 +148,20 @@ Pour le défi C (Tailwind), complétez la comparaison :
 ### Niveau perçu après la séance
 
 | Compétence | 1 | 2 | 3 | 4 |
-|---|---|---|---|---|
-| Structure d'une page HTML | ☐ | ☐ | ☐ | ☐ |
-| Formulaire HTML | ☐ | ☐ | ☐ | ☐ |
-| CSS (sélecteurs, boîte, priorité) | ☐ | ☐ | ☐ | ☐ |
-| Grille Bootstrap | ☐ | ☐ | ☐ | ☐ |
-| Tests responsive | ☐ | ☐ | ☐ | ☐ |
+| --- | --- | --- | --- | --- |
+| Structure d'une page HTML | ☐ | ☐ | ☐ | x |
+| Formulaire HTML | ☐ | ☐ | ☐ | x |
+| CSS (sélecteurs, boîte, priorité) | ☐ | ☐ | ☐ | x |
+| Grille Bootstrap | ☐ | x | ☐ | ☐ |
+| Tests responsive | ☐ | x | ☐ | ☐ |
 
 ---
 
 ## 8. Liste de contrôle avant rendu
 
-- [ ] Pages validées sans erreur
-- [ ] Numéro ETU renseigné en tête de journal
-- [ ] Journal placé dans `journal/seance-01/` du dépôt public
-- [ ] Captures à 360, 768 et 1280 px dans `journal/seance-01/captures/`
-- [ ] Sources placées dans `seance-01/`, commits poussés
-- [ ] Tag `seance-01` créé et poussé
+- [x] Pages validées sans erreur
+- [x] Numéro ETU renseigné en tête de journal
+- [x] Journal placé dans `journal/seance-01/` du dépôt public
+- [x] Captures à 360, 768 et 1280 px dans `journal/seance-01/captures/`
+- [x] Sources placées dans `seance-01/`, commits poussés
+- [x] Tag `seance-01` créé et poussé
