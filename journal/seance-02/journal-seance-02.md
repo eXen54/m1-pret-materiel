@@ -9,7 +9,7 @@
 | **Dépôt public** | <https://github.com/eXen54/m1-pret-materiel.git> |
 | **Chemin de ce journal** | `journal/seance-02/journal-seance-02.md` |
 | **Dernier commit** | |
-| **Système et version de PHP** | |
+| **Système et version de PHP** | Ubuntu 26.04, PHP 8.5.4 |
 
 ---
 
@@ -31,10 +31,10 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 | --- | --- | --- | --- | --- |
-| | 1 | | | |
-| | 2 | | | |
-| | 3 | | | |
-| | 4 | | | |
+| 18:48 | 1 | schema.sql, db.php, init.php | $pdo n'existait pas | bonne liaisons de fichier |
+| 19:07 | 2 | liste.php | ; oublié, table introuvable | reinteration |
+| 19:15 | 3 | formulaire.php enregistre un prêt | pas trop | rien |
+| 19:20 | 4 | detail.php et l'historique | syntaxe php | fix des syntaxes |
 | | 5 | | | |
 | | 6 | | | |
 | | 7 | | | |
@@ -43,23 +43,23 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 **Partie 1 : quelle différence de comportement entre `php init.php` lancé une première fois et une seconde fois ? Quel rôle joue `PDO::ERRMODE_EXCEPTION` ? Pourquoi le fichier `.sqlite` n'est-il pas versionné ?**
 
-> Réponse :
+> Réponse : relancer init ajoute des equipements. ERRMODE_EXCEPTION fait que le script s'arrete avec un message d'erreur. car init le recrée
 
 **Partie 2 : quelle différence entre `<?= ... ?>` et `<?php echo ... ?>` ? Pourquoi `(int)` devant `$eq['id']` ?**
 
-> Réponse :
+> Réponse : <?= ... ?> est le raccourci de <?php echo ... ?>. (int) force un nombre et id dans notre cas l'est
 
 **Partie 3 : que se passe-t-il à l'actualisation (F5) après un enregistrement ? Le résultat serait-il le même sans redirection ?**
 
-> Réponse :
+> Réponse : rien, non
 
 **Partie 5 : combien de lignes étaient identiques entre vos pages avant la factorisation ? Quelle différence entre `include` et `require` ? Qu'y a-t-il de fragile dans le partage de variables entre fichiers ?**
 
-> Réponse :
+> Réponse : non réalisé
 
 **Partie 6 : une requête préparée suffit-elle à elle seule à protéger l'application ? L'échappement HTML et la requête préparée sont-ils interchangeables ?**
 
-> Réponse :
+> Réponse : non, non
 
 ---
 
@@ -67,12 +67,12 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 | Test | Résultat observé | Conforme au cahier des charges ? |
 | --- | --- | --- |
-| Formulaire vide | | |
-| E-mail invalide | | |
-| Retour antérieur à la sortie | | |
-| Prêt valide : prêt enregistré, état de l'équipement modifié | | |
-| Actualisation (F5) après enregistrement | | |
-| Équipement déjà prêté, valeur du champ modifiée dans les outils de développement | | |
+| Formulaire vide | Le navigateur empêche grace aux champs obligatoire | oui |
+| E-mail invalide | Le navigateur refuse l'e-mail au format non conforme | oui |
+| Retour antérieur à la sortie | Le formulaire n'enregistre pas | oui |
+| Prêt valide : prêt enregistré, état de l'équipement modifié | Le prêt est ajouté dans la base de données et l'état de l'équipement passe à « Prêté » | oui |
+| Actualisation (F5) après enregistrement | ne renvoie pas | oui |
+| Équipement déjà prêté, valeur du champ modifiée dans les outils de développement | Le formulaire ne propose normalement que les équipements disponibles | oui |
 
 ---
 
@@ -80,19 +80,30 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 ### Expérience A : injection SQL
 
-- **Requête avec concaténation** (copiez la ligne de code) :
-- **Recherche normale** (valeur saisie et résultat) :
+- **Requête avec concaténation** (copiez la ligne de code) : $requete = $pdo->query("SELECT * FROM equipements WHERE reference = '$reference'");
+- **Recherche normale** (valeur saisie et résultat) :Valeur saisie : VP-001
+Résultat : l'équipement correspondant à cette référence est affiché.
 - **Recherche `' OR '1'='1`** : requête obtenue, résultat affiché, explication :
-- **Correction appliquée** (copiez la ligne de code) :
-- **Résultat après correction** :
+requete obtenue :
+
+SELECT * FROM equipements WHERE reference = '' OR '1'='1'
+
+resultat attendu : tous les équipements sont la, car la condition '1'='1' est toujours vraie.
+
+explication : la concaténation permet à la valeur saisie d'être interprétée comme une partie de la requête SQL. Un utilisateur peut donc modifier la condition de recherche.
+
+- **Correction appliquée** (copiez la ligne de code) : $requete = $pdo->prepare("SELECT * FROM equipements WHERE reference = ?");
+$requete->execute([$reference]);
+- **Résultat après correction** : La valeur saisie est considérer comme une simple donnée et la recherche ne retourne aucun equipment correspondant à cette chaine
 
 ### Expérience B : faille XSS
 
-- **Ligne de code sans échappement** :
-- **Valeur enregistrée** :
-- **Comportement observé dans la page** :
-- **Explication** :
-- **Correction appliquée et résultat** :
+- **Ligne de code sans échappement** : <td><?= $pret['emprunteur'] ?></td>
+- **Valeur enregistrée** : <script>alert('Test XSS')</script>
+- **Comportement observé dans la page** : Sans protection, le navigateur interprète la balise <script> et affiche une fenêtre d'alerte car elle nest pas différencier
+- **Explication** :Les données enregistrées sont affichées directement dans la page htlm. Le navigateur interprète celle la comme le contenu du code html ou js
+
+- **Correction appliquée et résultat** : <td><?= htmlspecialchars($pret['emprunteur'], ENT_QUOTES, 'UTF-8') ?></td>
 
 ---
 
@@ -102,13 +113,13 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 1
 
-- **Partie / niveau** :
-- **Essai seul avant le prompt** (durée, résultat) :
-- **Prompt envoyé** :
-- **Réponse retenue** (résumé) :
+- **Partie / niveau** : requete sql et premiere connexion
+- **Essai seul avant le prompt** (durée, résultat) : 30min, je ne savais plus comment utliser le pdo
+- **Prompt envoyé** : donne moi un exemple de connexion entre db, init et index
+- **Réponse retenue** (résumé) : il m'as donnée le bon exemple, qui etais simple enfaite
 - **Réponse rejetée ou modifiée**, avec la raison :
-- **Vérification effectuée** (documentation PHP, test dans le navigateur, relecture du code) :
-- **Apprentissage** (une phrase, avec vos mots) :
+- **Vérification effectuée** (documentation PHP, test dans le navigateur, relecture du code) : tuto youtube et lecture du code
+- **Apprentissage** (une phrase, avec vos mots) : la syntaxe et l'utilisation change de language en language et projet par projet, il est normal que je cherche de l'aide
 
 ### Échange n° 2
 
@@ -130,7 +141,7 @@ Message d'erreur PHP ou SQL copié exactement, avec le fichier et la ligne indiq
 
 | Message d'erreur exact | Cause trouvée | Correction | Comment l'éviter |
 |---|---|---|---|
-| | | | |
+| initialisation de la premiere connexion | je me souvenais plus de comment utilsier pdo et certaines syntaxes | demande ia apres 30 min | apprendre avant de coder a froid |
 
 ---
 
