@@ -19,16 +19,15 @@ function url($chemin)
 function classe_etat($etat)
 {
     if ($etat === 'Disponible') {
-        return 'mety';
+        return 'success';
     }
 
     if ($etat === 'Prêté') {
-        return 'x';
+        return 'warning';
     }
 
     return 'danger';
 }
-
 function vue($gabarit, $donnees = [], $titre = '')
 {
     extract($donnees);
@@ -37,6 +36,7 @@ function vue($gabarit, $donnees = [], $titre = '')
     require RACINE . '/templates/' . $gabarit . '.php';
     $contenu = ob_get_clean();
 
+    $flash = lire_flash();
     require RACINE . '/templates/layout.php';
 }
 
@@ -50,6 +50,18 @@ function erreur($code, $message)
 {
     http_response_code($code);
     echo "erreur ici";
-    vue('erreur', ['message' => $message], 'Erreur');
+    vue('erreur', ['code' => $code, 'message' => $message], 'Erreur ' . $code);
     exit;
+}
+
+function flash($message)
+{
+    $_SESSION['flash'] = $message;
+}
+
+function lire_flash()
+{
+    $message = $_SESSION['flash'] ?? null;
+    unset($_SESSION['flash']);
+    return $message;
 }

@@ -173,6 +173,7 @@ VALUES (?, ?, ?, ?, ?, ?)
     $requete->execute([$donnees['equipement']]);
     echo 'ao';
 
+    flash('Prêt enregistré');
     rediriger('/equipements/' . $donnees['equipement']);
 }
 
@@ -216,5 +217,6 @@ function action_retour($id)
 
     $pdo->commit();
 
+    flash('Retour enregistré');
     rediriger('/equipements');
 }

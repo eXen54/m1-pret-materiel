@@ -25,6 +25,10 @@
                 class="<?= chemin_courant() === '/prets/nouveau' ? 'active' : '' ?>">Creer</a>
         </nav>
 
+        <?php if ($flash): ?>
+            <div class="alert alert-success mt-3"><?= e($flash) ?></div>
+        <?php endif; ?>
+
         <main>
             <?= $contenu ?>
         </main>

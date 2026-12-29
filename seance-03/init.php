@@ -1,9 +1,10 @@
 <?php
 
-require_once 'inc/db.php';
+require_once __DIR__ . '/src/config.php';
+require_once __DIR__ . '/src/db.php';
 
 
-$sql = file_get_contents('schema.sql');
+$sql = file_get_contents(__DIR__ . '/schema.sql');
 $pdo = connecter();
 try {
     echo "zay voa mety";

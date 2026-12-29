@@ -1,4 +1,4 @@
-<h2>Erreur <span style="color: red">XXX</span></h2>
+<h2>Erreur <span style="color: red"><?= e($code) ?></span></h2>
 
 <div class="alert alert-danger">
     <?= e($message) ?>
