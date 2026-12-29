@@ -165,7 +165,7 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 - **Une notion maintenant claire** : le routeur je comprend comment une adresse arrive a une fonction
 - **Une notion encore floue** : les regex sa reste un peu dur
 - **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) : "src/router.php" "$action(...array_map('intval', $trouve));"
-- **Part du travail assistée par l'IA** (estimation en %) : environ 50%
+- **Part du travail assistée par l'IA** (estimation en %) : environ 30%
 - **Trois limites de mon code actuel (pour la séance 4)** :
   1. les actions sont des fonctions globales rien les range ensemble
   2. le sql est au milieu des actions. la requete des equipements dispo est ecrit 2 fois
