@@ -10,5 +10,6 @@ return [
     ['GET', '#^/equipements/([0-9]+)$#', [EquipementController::class, 'detail']],
     ['GET', '#^/prets/nouveau$#', [PretController::class, 'formulaire']],
     ['POST', '#^/prets/nouveau$#', [PretController::class, 'enregistrer']],
+    ['GET', '#^/prets/retards$#', [PretController::class, 'retards']],
     ['POST', '#^/prets/([0-9]+)/retour$#', [PretController::class, 'retour']],
 ];

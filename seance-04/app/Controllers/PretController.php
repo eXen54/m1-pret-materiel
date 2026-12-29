@@ -53,6 +53,13 @@ class PretController extends Controller
         $this->rediriger('/equipements');
     }
 
+    public function retards()
+    {
+        $this->vue('retards', [
+            'prets' => Pret::enRetard()
+        ], 'Prêts en retard');
+    }
+
     private function afficher($erreurs, $donnees)
     {
         $this->vue('formulaire', [

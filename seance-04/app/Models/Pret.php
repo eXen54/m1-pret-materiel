@@ -20,6 +20,23 @@ class Pret
         return $stmt->fetchAll();
     }
 
+    public static function enRetard(string $jour = ''): array
+    {
+        if ($jour === '') {
+            $jour = date('Y-m-d');
+        }
+
+        $stmt = Database::connexion()->prepare('
+            SELECT prets.*, equipements.reference, equipements.designation
+            FROM prets
+            JOIN equipements ON equipements.id = prets.equipement_id
+            WHERE date_retour_effective IS NULL AND date_retour_prevue < :jour
+            ORDER BY date_retour_prevue
+        ');
+        $stmt->execute([':jour' => $jour]);
+        return $stmt->fetchAll();
+    }
+
     public static function valider(array $valeurs): array
     {
         $erreurs = [];
@@ -40,6 +57,8 @@ class Pret
             $erreurs[] = 'Les dates sont obligatoires';
         } elseif ($valeurs['date-fin'] < $valeurs['date-debut']) {
             $erreurs[] = 'La date de fin doit être après la date de début';
+        } elseif ((strtotime($valeurs['date-fin']) - strtotime($valeurs['date-debut'])) / 86400 > 14) {
+            $erreurs[] = 'pas plus de 14 jours';
         }
 
         if (!Equipement::estDisponible((int) $valeurs['equipement'])) {

@@ -22,7 +22,9 @@
             <a href="<?= url('/equipements') ?>"
                 class="<?= str_starts_with(chemin_courant(), '/equipements') ? 'active' : '' ?>">liste</a> |
             <a href="<?= url('/prets/nouveau') ?>"
-                class="<?= chemin_courant() === '/prets/nouveau' ? 'active' : '' ?>">Creer</a>
+                class="<?= chemin_courant() === '/prets/nouveau' ? 'active' : '' ?>">Creer</a> |
+            <a href="<?= url('/prets/retards') ?>"
+                class="<?= chemin_courant() === '/prets/retards' ? 'active' : '' ?>">retards</a>
         </nav>
 
         <?php if ($flash): ?>
