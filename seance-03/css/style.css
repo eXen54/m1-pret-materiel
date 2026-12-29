@@ -19,3 +19,7 @@ h2 {
 table {
     margin-top: 15px;
 }
+
+.active {
+    font-weight: bold;
+}

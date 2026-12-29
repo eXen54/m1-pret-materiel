@@ -1,15 +1,15 @@
 # Journal de la séance 3 : point d'entrée unique et routage
 
 | | |
-|---|---|
-| **Numéro ETU** |  |
-| **Nom et prénom** |  |
-| **Date** |  |
+| --- | --- |
+| **Numéro ETU** | ETU003231 |
+| **Nom et prénom** | TSARATSIRY Nekena Juliano Gabri |
+| **Date** | 23-12-2026 |
 | **Durée réelle** | |
-| **Dépôt public** |  |
+| **Dépôt public** | <https://github.com/eXen54/m1-pret-materiel.git> |
 | **Chemin de ce journal** | `journal/seance-03/journal-seance-03.md` |
 | **Dernier commit** | |
-| **Système et version de PHP** |  |
+| **Système et version de PHP** | Ubuntu 26.04, PHP 8.5.4 |
 
 ---
 
@@ -18,12 +18,12 @@
 Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (je pourrais l'enseigner).
 
 | Compétence | 1 | 2 | 3 | 4 |
-|---|---|---|---|---|
-| Lire une requête HTTP (méthode, chemin) | ☐ | ☐ | ☐ | ☐ |
-| Écrire une expression régulière simple | ☐ | ☐ | ☐ | ☐ |
-| Organiser du code en plusieurs fichiers | ☐ | ☐ | ☐ | ☐ |
-| Utiliser les fonctions de mise en tampon (`ob_start`) | ☐ | ☐ | ☐ | ☐ |
-| Notions de sécurité d'un serveur web | ☐ | ☐ | ☐ | ☐ |
+| --- | --- | --- | --- | --- |
+| Lire une requête HTTP (méthode, chemin) | ☐ | ☐ | ☐ | x |
+| Écrire une expression régulière simple | ☐ | ☐ | x | ☐ |
+| Organiser du code en plusieurs fichiers | ☐ | x | ☐ | ☐ |
+| Utiliser les fonctions de mise en tampon (`ob_start`) | ☐ | ☐ | x | ☐ |
+| Notions de sécurité d'un serveur web | ☐ | x | ☐ | ☐ |
 
 Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez repérés à la fin du TP précédent.
 
@@ -32,7 +32,7 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 ## 2. Journal des étapes
 
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
-|---|---|---|---|---|
+| --- | --- | --- | --- | --- |
 | | 1 | | | |
 | | 2 | | | |
 | | 3 | | | |
@@ -63,7 +63,7 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 ## 3. Tests du routeur (partie 4)
 
 | Test | Résultat observé | Conforme à l'attendu ? |
-|---|---|---|
+| --- | --- | --- |
 | `GET /` | | |
 | `GET /equipements/` | | |
 | `GET /equipements/3?q=x` | | |
@@ -136,27 +136,27 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 **1. Définissez le point d'entrée unique et indiquez le problème de la séance 2 qu'il résout**
 
-> 
+>
 
 **2. Pourquoi `public/` est-il le seul dossier exposé par le serveur ?**
 
-> 
+>
 
 **3. Que contient `$_SERVER['REQUEST_URI']` et comment isole-t-on le chemin ?**
 
-> 
+>
 
 **4. Quelle différence entre une erreur 404 et une erreur 405 ?**
 
-> 
+>
 
 **5. Quel est le rôle de `ob_start()` et `ob_get_clean()` dans la fonction `vue()` ?**
 
-> 
+>
 
 **6. Deux défauts de l'organisation actuelle (fonctions globales, SQL dans les actions...)**
 
-> 
+>
 
 ---
 
@@ -175,7 +175,7 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 ### Niveau perçu après la séance
 
 | Compétence | 1 | 2 | 3 | 4 |
-|---|---|---|---|---|
+| --- | --- | --- | --- | --- |
 | Lire une requête HTTP (méthode, chemin) | ☐ | ☐ | ☐ | ☐ |
 | Écrire une expression régulière simple | ☐ | ☐ | ☐ | ☐ |
 | Organiser du code en plusieurs fichiers | ☐ | ☐ | ☐ | ☐ |
