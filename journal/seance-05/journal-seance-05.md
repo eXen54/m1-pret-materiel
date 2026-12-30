@@ -5,10 +5,10 @@
 | **Numéro ETU** | ETU003231 |
 | **Nom et prénom** | TSARATSIRY Nekena Juliano Gabri |
 | **Date** | 30-12-2026 |
-| **Durée réelle** | |
+| **Durée réelle** | 2 heures |
 | **Dépôt public** | <https://github.com/eXen54/m1-pret-materiel.git> |
 | **Chemin de ce journal** | `journal/seance-05/journal-seance-05.md` |
-| **Dernier commit** | |
+| **Dernier commit** | commit finale |
 | **Système et version de Composer et PHP** | Ubuntu 26.04, Composer 2.11.4, PHP 8.5.4 |
 
 ---
