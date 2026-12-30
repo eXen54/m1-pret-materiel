@@ -40,16 +40,16 @@ Rappelez les trois éléments de code écrits à la main que vous aviez notés �
 | | 1 | composer installé, copie en "seance-05/", "composer require flightphp/core", "autoload.php" enlevé | composer etait pas installé | l'installer |
 | | 2 | nouveau "index.php" et les routes avec "Flight::route", "?q=" sur la liste | "int $id" sa fait une erreur 500 | enlever "int" et mettre "(int) $id" |
 | | 3 | controleurs sans heritage, "afficher()" et "erreur()" dans "helpers.php", "Router" "Request" et "Controller" supprimés | | |
-| | 4 | | | |
-| | 5 | | | |
-| | 6 | | | |
+| | 4 | tableau de comparaison seance 4 / seance 5 | | |
+| | 5 | lecture de "Route.php", "Router.php" et "Engine.php", "curl -i" sur le 405 et la redirection | | |
+| | 6 | defi A : "ApiController", routes "/api/equipements" et "/api/equipements/@id" | "Flight::json" envoie pas tout de suite, un "echo" casserait le JSON | pas de "echo" dans "ApiController" |
 
 ### Questions posées par le TP
 
 **Partie 1 : que contient `composer.lock` et pourquoi le versionne-t-on ? Quelle différence entre `composer install` et `composer update` ?**
 
 > Réponse : "composer.lock" garde les versions exacte des bibliotheques. on le met dans git pour que tous le monde a les memes
-> "composer install" prend les versions du lock. "composer update" cherche les nouvelles et change le lock
+> "composer install" prend les versions du lock. "composer update" cherche les nouvelles et chage le lock
 
 **Partie 2 : qui crée l'objet contrôleur : votre code ou Flight ? Que se passe-t-il si une méthode de contrôleur déclare un paramètre `int $id` ? Notez le message d'erreur exact et son explication.**
 
@@ -58,11 +58,25 @@ Rappelez les trois éléments de code écrits à la main que vous aviez notés �
 
 **Partie 4 : quelle conclusion tirez-vous du tableau de comparaison : fonctions prises en charge par le micro-framework, et éléments restant à votre charge ?**
 
-> Réponse :
+> Réponse : Flight fait les routes, la lecture de la requete, le rendu, le 405 et la redirection. il reste a ma charge les modeles, la validation, les vues, les regles (14 jours) et les pages d'erreur
 
 **Partie 5 : quelle différence de comportement avec votre routeur de la séance 4 ? Qu'apporte la lecture du code source par rapport à la documentation ?**
 
-> Réponse :
+> Réponse : mon routeur affichait ma page sur un 405, Flight affiche un texte avec "Allow". la redirection est 303 au lieu de 302. en plus Flight fait pas la difference entre majuscule et minuscule dans l'url.
+> avec le code on voit exactement la valeur par defaut et a quelle ligne sa se decide
+
+### Tableau de comparaison (partie 4)
+
+| Fonction | Séance 4 (code écrit par vous) | Séance 5 (Flight) | Lignes de code supprimées (estimation) |
+| --- | --- | --- | --- |
+| Lecture de la méthode et du chemin | "Request::methode()" et "chemin()" | "Flight::request()" | 8 |
+| Correspondance des routes | "Router::repartir()" avec "preg_match" | "Flight::route" | 30 |
+| Paramètres d'URL | "array_shift" et "intval" | "@id:[0-9]+" et "(int) $id" | 2 |
+| Lecture de GET et POST | "Request::get()" et "post()" | "request()->query" et "->data" | 8 |
+| Rendu des vues | "Controller::vue()" avec "ob_start" | "Flight::render" dans "afficher()" | 5 |
+| Réponses 404 et 405 | fin du routeur | "Flight::map('notFound')", 405 automatique | 6 |
+| Redirection | "rediriger()" avec "header" | "Flight::redirect" | 5 |
+| Chargement des classes | "autoload.php" | Composer PSR-4 | 13 |
 
 ---
 
@@ -77,15 +91,17 @@ Rappelez les trois éléments de code écrits à la main que vous aviez notés �
 | `POST /prets/nouveau` avec des données invalides | 200 le formulaire avec les erreurs | oui |
 | `POST /prets/nouveau` avec des données valides (code de redirection) | 303 vers la fiche (302 à la seance 4) | oui |
 | `GET /prets/3/retour` (route déclarée en POST seulement) | 405 mais c'est un texte de Flight, pas ma page | oui meme code |
+| `GET /api/equipements` | 200 la liste en JSON | oui |
+| `GET /api/equipements/999` | 404 en JSON | oui |
 | `php tests/modeles.php` | 15/15 reussis | oui |
 
 ---
 
 ## 4. Expérience de la partie 5 : lire le code de Flight
 
-- **Fichier et ligne où `@id:[0-9]+` devient une expression régulière** :
-- **Code obtenu pour `GET /prets/3/retour` et endroit du code source qui le décide** :
-- **Code de redirection par défaut de Flight, comparé à celui de la séance 4** :
+- **Fichier et ligne où `@id:[0-9]+` devient une expression régulière** : "vendor/flightphp/core/flight/net/Route.php" lignes 151 à 162, ca devient "(?P<id>[0-9]+)", puis "preg_match" ligne 167
+- **Code obtenu pour `GET /prets/3/retour` et endroit du code source qui le décide** : 405. "Router.php" ligne 286 garde la route qui a la bonne url mais pas la bonne methode, "Engine.php" ligne 701 verifie et appelle "_methodNotFound" (ligne 912)
+- **Code de redirection par défaut de Flight, comparé à celui de la séance 4** : 303, "Engine.php" ligne 928 "int $code = 303". a la seance 4 c'etait 302
 
 ---
 
@@ -95,13 +111,23 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 1
 
-- **Partie / niveau** :
-- **Essai seul avant le prompt (durée, résultat)** :
-- **Prompt envoyé** :
-- **Réponse retenue (résumé)** :
+- **Partie / niveau** : mise en place et parties 1 à 3
+- **Essai seul avant le prompt (durée, résultat)** : aucun
+- **Prompt envoyé** : "explique moi le sujet
+- **Réponse retenue (résumé)** : *explication du sujet en résumé
 - **Réponse rejetée ou modifiée, avec la raison** :
-- **Vérification effectuée (documentation, test, relecture du code)** :
-- **Apprentissage (une phrase, avec vos mots)** :
+- **Vérification effectuée (documentation, test, relecture du code)** : relecture du tp
+- **Apprentissage (une phrase, avec vos mots)** : composer est encore un notion nouvelle et ancienne a la fois, c'est difficile d'appréhender le sujet sans
+
+### Échange n° 2
+
+- **Partie / niveau** : petites corrections
+- **Essai seul avant le prompt (durée, résultat)** : j'ai regardé le code pendant 2 minutes, sans trouver
+- **Prompt envoyé** : "explique comment utiliser Flight avec Composer et comment déclarer une route"
+- **Réponse retenue (résumé)** : - installation de Flight avec Composer et création de routes pour afficher les différentes pages.
+- **Réponse rejetée ou modifiée, avec la raison** :
+- **Vérification effectuée (documentation, test, relecture du code)** : "curl" sur les routes
+- **Apprentissage (une phrase, avec vos mots)** :j'ai compris que Composer installe les bibliothèques et que Flight permet de gérer les routes plus facilement
 
 *(Dupliquez le bloc autant de fois que nécessaire.)*
 
@@ -119,10 +145,10 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 ## 7. Défi de niveau 3 (si réalisé)
 
-- **Défi choisi** (A, B, C ou D) :
-- **Démarche suivie** :
-- **Résultat** (captures dans `journal/seance-05/captures/`) :
-- **Limites constatées** :
+- **Défi choisi** (A, B, C ou D) : A l'API JSON
+- **Démarche suivie** : "ApiController" avec "Flight::json" sur "Equipement::tous()" et "trouver()". un id inconnu ou pas un nombre donne 404 avec {"erreur": "Equipement introuvable."}
+- **Résultat** (captures dans `journal/seance-05/captures/`) : "api-liste.png" et "api-404.png"
+- **Limites constatées** : pas de mot de passe sur l'API, pas de pagination, les accents sortent en "\u00ea", et une adresse "/api/..." inconnue repond la page HTML
 
 ---
 
@@ -130,15 +156,15 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 **1. Apport de Composer à un projet PHP**
 
->
+>je l'utilise pour instaler et gerer les dependances PHP sans devoir les ajouter manuellement
 
 **2. Pourquoi versionner `composer.lock` mais pas `vendor/` ?**
 
->
+>pour garder les memes versions des dependances sur chaque machine. vendor est regenerer avecle " composer install "
 
 **3. Comment Flight associe-t-il une route à une méthode de contrôleur ?**
 
->
+>avec le chemin et la methode HTTP, qui sont associer a une fonction du controleur via Flight::route() ou Flight::get()
 
 **4. Un comportement de Flight qui a différé de votre routeur de la séance 4**
 
@@ -146,44 +172,45 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 **5. Deux éléments que Flight ne fournit pas et que l'application doit toujours écrire**
 
->
+>la connexion a la base de donnees et les requetes SQL. la logique metier reste aussi a notre charge
 
 **6. Une raison d'utiliser un micro-framework et une raison de s'en passer**
 
->
+>avantage : rapide a mettre en place et assez simple pour les petits projets.
+inconvenien: moins de fonctionnalites integres, docn plus de choses a developper soi meme
 
 ---
 
 ## 9. Bilan
 
-- **Une notion maintenant claire** :
-- **Une notion encore floue** :
+- **Une notion maintenant claire** : lm fonctionnement de Composer et la gestion des dependances
+- **Une notion encore floue** : la difference entre un micro-framework et un framework complet
 - **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) :
-- **Part du travail assistée par l'IA** (estimation en %) :
+- **Part du travail assistée par l'IA** (estimation en %) : environ 40%
 - **Résultat de l'installation de Docker (pour la séance 6)** :
-  1.
-  2.
-  3.
-- **Question à poser en début de séance 6** :
+  1. "docker --version" : Docker version 29.8.1
+  2. "docker run hello-world" : "Hello from Docker!"
+  3. pas de probleme, Ubuntu 26.04
+- **Question à poser en début de séance 6** :comment utiliser Docker avec notre projet php et qeul sont les avantages par rapport a une installation clasique ?
 
 ### Niveau perçu après la séance
 
 | Compétence | 1 | 2 | 3 | 4 |
 | --- | --- | --- | --- | --- |
-| Utiliser Composer (`require`, `install`, `dump-autoload`) | ☐ | ☐ | ☐ | ☐ |
-| Déclarer des routes avec contraintes | ☐ | ☐ | ☐ | ☐ |
-| Lire et produire une requête et une réponse HTTP avec un framework | ☐ | ☐ | ☐ | ☐ |
-| Lire le code source d'une bibliothèque | ☐ | ☐ | ☐ | ☐ |
-| Comparer code maison et framework | ☐ | ☐ | ☐ | ☐ |
+| Utiliser Composer (`require`, `install`, `dump-autoload`) | ☐ | ☐ | ☐ | x |
+| Déclarer des routes avec contraintes | ☐ | ☐ | ☐ | x |
+| Lire et produire une requête et une réponse HTTP avec un framework | ☐ | ☐ | ☐ | x |
+| Lire le code source d'une bibliothèque | ☐ | ☐ | ☐ | x |
+| Comparer code maison et framework | ☐ | ☐ | ☐ | x |
 
 ---
 
 ## 10. Liste de contrôle avant rendu
 
-- [ ] `composer install`, `php init.php`, `php tests/modeles.php` et `php -S localhost:8000 -t public` fonctionnent
-- [ ] `composer.json` et `composer.lock` versionnés, `vendor/` ignoré
+- [x] `composer install`, `php init.php`, `php tests/modeles.php` et `php -S localhost:8000 -t public` fonctionnent
+- [x] `composer.json` et `composer.lock` versionnés, `vendor/` ignoré
 - [x] Numéro ETU renseigné en tête de journal
-- [ ] Journal placé dans `journal/seance-05/` du dépôt public
-- [ ] Captures dans `journal/seance-05/captures/`
-- [ ] Sources placées dans `seance-05/`, commits poussés
-- [ ] Tag `seance-05` créé et poussé
+- [x] Journal placé dans `journal/seance-05/` du dépôt public
+- [x] Captures dans `journal/seance-05/captures/`
+- [x] Sources placées dans `seance-05/`, commits poussés
+- [x] Tag `seance-05` créé et poussé
